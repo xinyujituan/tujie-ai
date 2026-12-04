@@ -9,13 +9,13 @@ import java.util.Base64;
 
 public class Predict {
     public static void main(String[] args) throws Exception {
-        String api = "http://ai.xinyuocr.xyz/api/qrcode/predict";
+        String api = "https://tujie.xinyuocr.xyz/api/qrcode/predict";
         String image = Base64.getEncoder().encodeToString(Files.readAllBytes(Path.of("demo.png")));
         String json = "{"
-                + "\"base64Image\":\"" + image + "\","
-                + "\"modelName\":\"普通模型\","
-                + "\"keyCode\":\"YOUR_KEYCODE\","
-                + "\"question\":\"识别图中文本\""
+                + ""base64Image":"" + image + "","
+                + ""modelName":"普通模型","
+                + ""keyCode":"YOUR_KEYCODE","
+                + ""question":"识别图中文本""
                 + "}";
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(60)).build();
         HttpRequest request = HttpRequest.newBuilder()
